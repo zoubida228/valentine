@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Valentine</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffe6f0, #ffd6eb);
+        font-family: Arial, Helvetica, sans-serif;
+        overflow: hidden;
+      }
+
+      .container {
+        text-align: center;
+      }
+
+      img {
+        width: 120px;
+        margin-bottom: 15px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      button {
+        padding: 10px 25px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .yes {
+        background: #ff4d88;
+        color: white;
+      }
+
+      .no {
+        background: #ddd;
+      }
+
+      .yes:hover {
+        transform: scale(1.1);
+      }
+
+      .heart {
+        position: absolute;
+        animation: fall 4s linear infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-100px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="page1" class="container">
+
+    <h1>Will you be my Valentine? 💕</h1>
+
+    <button class="yes" onclick="goToPage2()">Yes 💘</button>
+    <button class="no" onclick="move(this)">No 😢</button>
+
+</div>
+
+<div id="page2" class="container" style="display:none;">
+
+    <img src="canvas.png" style="width:180px;">
+    <h1>YAAAAY !! 😍💖</h1>
+
+</div>
+
+    <!-- موسيقى -->
+    <audio id="music">
+      <source src="_couple _couplewallpaper _love _animated _viraltiktok(MP3).mp3"type" ="audio /mp3" />
+    </audio>
+
+    <script>
+      function goToPage2(){
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+    document.getElementById("music").play();
+}
+      
+
+      function moveNo(button) {
+        button.style.position = "absolute";
+        button.style.left = Math.random() * 80 + "%";
+        button.style.top = Math.random() * 80 + "%";
+      }
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+
+      setInterval(createHeart, 300);
+    </script>
+  </body>
+</html>
